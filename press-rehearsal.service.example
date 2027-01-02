@@ -1,0 +1,22 @@
+[Unit]
+Description=Press Rehearsal Bluetooth remote and macro service
+After=bluetooth.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=your-user
+WorkingDirectory=/home/your-user/press-rehearsal
+EnvironmentFile=/home/your-user/.config/press-rehearsal/service.env
+Environment=PRKEY_HOST=0.0.0.0
+Environment=PRKEY_PORT=8765
+Environment=PRKEY_DATA=/home/your-user/.local/share/press-rehearsal
+ExecStartPre=/usr/bin/python3 -I -c "import os, sys; sys.exit(0 if os.getenv('PRKEY_TOKEN', '').strip() else 'Set a non-empty PRKEY_TOKEN in service.env')"
+ExecStart=/usr/bin/python3 -B /home/your-user/press-rehearsal/keyboard_service.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

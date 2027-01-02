@@ -1,0 +1,330 @@
+  /* Controller and keyboard */
+  #remote {
+    container-type: inline-size;
+  }
+  #remote .device-switcher { display: grid; justify-items: center; gap: 8px; width: 100%; margin: 0; }
+  #remote .device-switcher { justify-items: start; align-self: start; }
+  #remote .device-switcher { order: -1; }
+  #remote .device-badge.selected[data-state="good"] { border-color: #3d806b; background: #16231f; color: var(--success); }
+  #remote .device-badge.selected[data-state="bad"] { border-color: #7b4050; background: #2d2028; color: var(--danger); }
+  #renameDevice { padding: 8px 11px; font-size: .78rem; }
+  .device-switcher .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .device-switcher select { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .device-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .device-badge { min-height: 32px; padding: 5px 11px; border: 1px solid #3c4d61; border-radius: 999px; background: #121c2a; color: #aabbd0; font-size: .72rem; font-weight: 700; }
+  .device-badge.selected { border-color: #7b4050; background: #2d2028; color: var(--danger); box-shadow: 0 0 0 2px #7b405022; }
+  @media (pointer: coarse) { .device-badge { min-height: 44px; } }
+  .device-badge:hover { border-color: #7892ad; background: #203147; }
+  .device-empty { color: #8496aa; font-size: .72rem; }
+
+  .tv-remote-heading, .tv-actions, .tv-extra-controls, .tv-number-pad, .keyboard-hint-tv { display: none; }
+  html[data-device-type="tv"] #remote .handset {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+    gap: 24px;
+    width: min(100%, 360px);
+    padding: 27px 27px 18px;
+    border: 1px solid #394251;
+    border-radius: 38px;
+    background: linear-gradient(155deg, #242b37 0%, #171d28 48%, #10151f 100%);
+    box-shadow: inset 0 1px 0 #ffffff18, 0 22px 50px #05070cad;
+  }
+  html[data-device-type="tv"] #remote .ps-actions,
+  html[data-device-type="tv"] #remote .controller-group:has(.face-pad),
+  html[data-device-type="tv"] #remote .remote-power,
+  html[data-device-type="tv"] #remote .ps5-notifications,
+  html[data-device-type="tv"] #remote #payloadSettings,
+  html[data-device-type="tv"] #remote .keyboard-hint-ps5,
+  html[data-device-type="tv"] #remote .remote-display-settings > label,
+  html[data-device-type="tv"] #remote .tv-hidden { display: none !important; }
+  html[data-device-type="tv"] #remote .keyboard-hint-tv { display: block; }
+  html[data-device-type="tv"] #remote .tv-remote-heading {
+    display: flex; align-items: center; gap: 11px; padding: 0 0 2px;
+    color: #f4f6ff;
+  }
+  .tv-remote-heading strong, .tv-remote-heading small { display: block; }
+  .tv-remote-heading strong { font-size: .91rem; letter-spacing: -.015em; }
+  .tv-remote-heading small { color: #8b98aa; font-size: .58rem; font-weight: 750; letter-spacing: .13em; margin-top: 2px; }
+  .tv-mark { display: grid; place-items: center; flex: none; width: 39px; height: 39px; border: 1px solid #435a71; border-radius: 13px; color: #bce3f3; background: #263849; }
+  .tv-mark svg { width: 20px; height: 20px; }
+  .tv-connected { margin-left: auto; padding: 5px 8px; border: 1px solid #3c4856; border-radius: 999px; color: #b6c5d1; font-size: .55rem; font-weight: 750; letter-spacing: .1em; }
+  html[data-device-type="tv"] #remote .controller-deck,
+  html[data-device-type="tv"] #remote .controller-deck.stacked { grid-area: auto; grid-template-columns: minmax(0, 1fr); }
+  html[data-device-type="tv"] #remote .controller-group { max-width: 230px; }
+  html[data-device-type="tv"] #remote .pad { border-radius: 50%; gap: 2px; padding: 13px; background: linear-gradient(145deg, #303c4d, #1a2634); border: 1px solid #4a5969; box-shadow: inset 0 1px 1px #ffffff18, 0 10px 26px #05081080; }
+  html[data-device-type="tv"] #remote .pad button { border: 0; border-radius: 50%; background: transparent; box-shadow: none; color: #e4ecf6; }
+  html[data-device-type="tv"] #remote .pad button:not(:disabled):hover { background: #ffffff12; }
+  html[data-device-type="tv"] #remote .pad button:not(:disabled):active { background: #ffffff20; }
+  html[data-device-type="tv"] #remote .pad .direction-icon { width: 19px; height: 19px; }
+  html[data-device-type="tv"] #remote .pad .select-key { border: 1px solid #708599; background: linear-gradient(145deg,#526b80,#34495c); box-shadow: 0 4px 10px #0a0e1566, inset 0 1px #ffffff20; font-size: 0; }
+  html[data-device-type="tv"] #remote .pad .select-key { position: relative; }
+  html[data-device-type="tv"] #remote .pad .select-key::after { content: 'OK'; position: absolute; inset: 0; display: grid; place-items: center; width: auto; height: auto; font-size: .83rem; line-height: 1; letter-spacing: .04em; transform: none; }
+  html[data-device-type="tv"] #remote .tv-actions { display: flex; justify-content: space-evenly; gap: 4px; }
+  .tv-actions button { display: grid; justify-items: center; align-content: start; gap: 7px; width: 72px; padding: 0; border: 0; background: transparent; color: #e7eff8; }
+  .tv-actions button svg { width: 49px; height: 49px; padding: 13px; border: 1px solid #3c4c5e; border-radius: 50%; background: #1c2938; box-shadow: inset 0 1px #ffffff10, 0 3px 6px #070a0f55; }
+  .tv-actions button small { font-size: .68rem; font-weight: 650; color: #aab8c8; }
+  .tv-actions button:not(:disabled):hover { background: transparent; }
+  .tv-actions button:not(:disabled):hover svg { background: #2b4055; border-color: #60778b; }
+  html[data-device-type="tv"] #remote .tv-number-pad { display: block; }
+  html[data-device-type="tv"] #remote .tv-extra-controls { display: block; }
+  .tv-extra-controls { margin-top: -8px; border: 1px solid #354454; border-radius: 13px; background: #182332; overflow: hidden; }
+  .tv-extra-controls summary { padding: 9px 12px; color: #b8c8d8; font-size: .72rem; font-weight: 700; cursor: pointer; list-style: none; }
+  .tv-extra-controls summary::-webkit-details-marker { display: none; }
+  .tv-extra-controls summary::after { content: '+'; float: right; color: #8da4b9; font-size: 1rem; line-height: .8; }
+  .tv-extra-controls[open] summary::after { content: '−'; }
+  .tv-extra-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 0 8px 8px; }
+  .tv-extra-grid button { min-height: 44px; padding: 3px 5px; border-color: #3b4d61; background: #223143; color: #e5eef8; font-size: .72rem; }
+  .tv-extra-grid button:hover { background: #2d4358; }
+  .tv-number-pad { margin-top: -8px; border: 1px solid #354454; border-radius: 13px; background: #182332; overflow: hidden; }
+  .tv-number-pad summary { padding: 9px 12px; color: #b8c8d8; font-size: .72rem; font-weight: 700; cursor: pointer; list-style: none; }
+  .tv-number-pad summary::-webkit-details-marker { display: none; }
+  .tv-number-pad summary::after { content: '+'; float: right; color: #8da4b9; font-size: 1rem; line-height: .8; }
+  .tv-number-pad[open] summary::after { content: '−'; }
+  .tv-number-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; padding: 0 8px 8px; }
+  .tv-number-grid button { min-height: 44px; padding: 3px; border-color: #3b4d61; background: #223143; color: #e5eef8; font-size: .82rem; }
+  .tv-number-grid button:hover { background: #2d4358; }
+  .tv-control-settings { display: none; }
+  html[data-device-type="tv"] #remote .tv-control-settings { display: grid; }
+  .tv-control-hidden { display: none !important; }
+  html[data-device-type="tv"] #remote .remote-tools { border-color: #35414e; padding-top: 16px; }
+  html[data-device-type="tv"] #remote .keyboard-action { border-radius: 14px; background: #283a4a; border-color: #405970; color: #edf6ff; }
+  html[data-device-type="tv"] #remote .remote-macro-row { margin-bottom: 0; }
+  html[data-device-type="tv"] #remote .remote-tools,
+  html[data-device-type="tv"] #remote .remote-macro-row,
+  html[data-device-type="tv"] #remote .remote-settings,
+  html[data-device-type="tv"] #remote #customizeRemote { grid-area: auto; }
+
+  #remote .view-heading {
+    width: min(100%, 500px);
+    margin-inline: auto;
+  }
+
+  #remote .handset {
+    position: relative;
+    display: grid;
+    gap: 17px;
+    width: min(100%, 500px);
+    margin-inline: auto;
+    padding: clamp(15px, 4cqw, 30px);
+    border: 1px solid #303c4e;
+    border-radius: 35px;
+    background: linear-gradient(150deg, #151c29, #101621 78%);
+    box-shadow: inset 0 1px #dbe7ff0d, 0 18px 46px #070910a6;
+  }
+
+  .handset::before {
+    position: absolute;
+    inset: -1px auto auto 50%;
+    width: 72px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #75809a80, transparent);
+    transform: translateX(-50%);
+    pointer-events: none;
+    content: "";
+  }
+
+  .remote-power {
+    display: flex;
+    justify-self: center;
+    gap: 7px;
+    margin-block-end: 42px;
+  }
+  .remote-macro-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    max-width: 250px;
+    margin-inline: auto;
+    margin-block-end: 22px;
+  }
+  .remote-macro-row button { display:grid; place-items:center; flex:none; width:44px; height:44px; padding:0; border:1px solid #39465b; border-radius:999px; background:#0c1522; box-shadow:inset 0 1px #ffffff0a, 0 2px 5px #070b1299; color:#c2b6ff; }
+  .remote-macro-row button:hover:not(:disabled) { border-color:#687d9b; background:#202c3e; }
+  #remote .remote-notify-button { display:block; margin-block-start:16px; margin-inline-start:max(0px, calc((100% - 500px) / 2)); }
+  #remote .operation-card { display:block; width:min(100%, 500px); margin:16px auto 0; padding:0; border:1px solid #293449; border-radius:24px; background:linear-gradient(155deg,#1b2230 0%,#151b28 55%,#111722 100%); box-shadow:inset 0 1px #ffffff0b,0 14px 32px #05070c66; }
+  #remote .operation-card p { margin:0; color:#aab5c6; font-size:.84rem; line-height:1.45; }
+  #remote .operation-card .row { gap:10px; align-items:end; }
+  #remote .operation-card .row:first-of-type { align-items:center; }
+  #remote .operation-card select { min-width:0; flex:1 1 240px; }
+  #remote .operation-card button { min-height:40px; padding:8px 13px; border-color:#39465b; border-radius:10px; background:#182233; color:#e8eef7; font-size:.8rem; }
+  #remote .operation-card small { color:var(--muted); font-size:.75rem; }
+  @media (max-width:480px){
+    #remote .operation-card .row { display:grid; grid-template-columns:1fr; align-items:stretch; }
+    #remote .operation-card .row button,
+    #remote .operation-card .row select { width:100%; }
+  }
+  .remote-macro-row svg { width:20px; height:20px; }
+
+  .remote-power button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: calc(clamp(44px, 12cqi, 54px) * var(--controller-scale, 1));
+    height: calc(44px * var(--controller-scale, 1));
+    padding: 0;
+    border-color: #39465b;
+    border-radius: 999px;
+    background: #0c1522;
+    box-shadow: inset 0 1px #ffffff0a, 0 2px 5px #070b1299;
+    color: #c2b6ff;
+  }
+
+  .remote-power button:not(:disabled):hover {
+    border-color: #687d9b;
+    background: #202c3e;
+  }
+
+  .remote-power svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .remote-power [data-power-shortcut="power_only"] { color: #a4e7ce; }
+  .remote-power [data-power-shortcut="power_off"] { color: #ffb0bc; }
+  .remote-power [data-power-shortcut="power_flow"] { color: #f6d890; }
+
+  .controller-deck {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(6px, 3cqw, 25px);
+    min-width: 0;
+  }
+
+  .controller-deck.stacked {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  #remote .controller-deck button,
+  #remote .face-pad button { transform: scale(var(--controller-scale, 1)); }
+
+  #remote .handset:has(.controller-deck.stacked) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "power power" "macro macro" "deck deck" "ps-left ps-right" "tools tools" "customize customize" "settings settings";
+  }
+  #remote .handset:has(.controller-deck.stacked) .remote-power { grid-area: power; margin-block-end: 12px; }
+  #remote .handset:has(.controller-deck.stacked) .remote-macro-row { grid-area: macro; margin-block-end: 12px; }
+  #remote .handset:has(.controller-deck.stacked) .controller-deck { grid-area: deck; }
+  #remote .handset:has(.controller-deck.stacked) .ps-top-actions { grid-area: ps-left; }
+  #remote .handset:has(.controller-deck.stacked) .ps-bottom-actions { grid-area: ps-right; }
+  #remote .handset:has(.controller-deck.stacked) .remote-tools { grid-area: tools; }
+  #remote .handset:has(.controller-deck.stacked) #customizeRemote { grid-area: customize; }
+      #remote .handset:has(.controller-deck.stacked) .remote-settings { grid-area: settings; }
+
+  .controller-group {
+    width: 100%;
+    max-width: 200px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .pad,
+  .face-pad {
+    display: grid;
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    aspect-ratio: 1;
+    padding: 6px;
+    gap: 4px;
+  }
+
+  .pad {
+    border: 1px solid #293547;
+    border-radius: 25%;
+    background: radial-gradient(circle, #0b111c 20%, #161e2b 72%);
+  }
+
+  .face-pad {
+    background: radial-gradient(circle, #0b111c 20%, #161e2b 72%, transparent 73%);
+  }
+
+  .pad button,
+  .face-pad button {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border-color: #39465b;
+    background: #0c1522;
+    box-shadow: 0 3px 7px #0006, inset 0 1px #ffffff0a;
+    font-weight: 650;
+    line-height: 1;
+  }
+
+  .pad button {
+    border-radius: 11px;
+    color: #f4f6ff;
+    font-size: clamp(1rem, 4vw, 1.4rem);
+  }
+  .pad .direction-icon { width: 18px; height: 18px; }
+  .pad [data-key="right"] .direction-icon { transform: rotate(90deg); }
+  .pad [data-key="down"] .direction-icon { transform: rotate(180deg); }
+  .pad [data-key="left"] .direction-icon { transform: rotate(-90deg); }
+
+  .pad button:not(:disabled):hover,
+  .face-pad button:not(:disabled):hover {
+    border-color: #687d9b;
+    background: #202c3e;
+  }
+
+  .pad [data-key="up"] { grid-area: 1 / 2; }
+  .pad [data-key="left"] { grid-area: 2 / 1; }
+  .pad [data-key="right"] { grid-area: 2 / 3; }
+  .pad [data-key="down"] { grid-area: 3 / 2; }
+
+  .pad .select-key {
+    grid-area: 2 / 2;
+    border-color: #435670;
+    background: #162335;
+    color: #d3ede7;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .face-pad .face {
+    border-radius: 50%;
+    font-size: clamp(1.2rem, 5vw, 1.7rem);
+  }
+  .face-pad .face svg { width: 1em; height: 1em; }
+
+  .face-pad .triangle { grid-area: 1 / 2; color: #93e6c7; }
+  .face-pad .square { grid-area: 2 / 1; color: #f2b6df; }
+  .face-pad .circle { grid-area: 2 / 3; color: #ff9ba8; }
+  .face-pad .cross { grid-area: 3 / 2; color: #a7c7ff; }
+  .face-pad.swap-face .circle { grid-area: 3 / 2; }
+  .face-pad.swap-face .cross { grid-area: 2 / 3; }
+
+  .face-center {
+    grid-area: 2 / 2;
+    place-self: center;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #66768b;
+  }
+
+  .handset .ps-button {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border: 1px solid #39465b;
+    border-radius: 999px;
+    background: #0c1420;
+    box-shadow: inset 0 2px 8px #0008, 0 3px 7px #0e141c75;
+    color: #e1e8f4;
+    font-size: .83rem;
+  }
+
+  .handset .ps-logo {
+    width: 25px;
+    height: 16px;
+  }
+
+  .handset .ps-button:not(:disabled):hover {
+    border-color: #8a9db7;
+    background: #202b3d;
+  }

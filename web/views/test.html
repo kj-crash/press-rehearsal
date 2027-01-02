@@ -1,0 +1,28 @@
+<section id="test" aria-labelledby="testTitle" hidden>
+  <div class="view-heading">
+    <h2 id="testTitle">Test inputs</h2>
+    <p>Send a key, text, or saved macro to check how the active device responds.</p>
+  </div>
+  <div class="test-workspace">
+    <div class="card test-keys">
+      <h3>Quick keys</h3>
+      <div id="testQuick" role="group" aria-label="Quick keys"></div>
+      <details class="test-all-keys">
+        <summary>Browse all keys</summary>
+        <div class="row"><select id="testKey" aria-label="Test key"></select><button id="testSend">Send key</button></div>
+      </details>
+    </div>
+    <div class="card test-input">
+      <h3>Text entry</h3>
+      <p id="testTextHelp">Focus a text field on the active device first.</p>
+      <form id="testTextForm" class="row">
+        <input id="testText" aria-label="Text to test" aria-describedby="testTextHelp" maxlength="64" placeholder="Type text or digits" required>
+        <button class="primary">Send text</button>
+      </form>
+    </div>
+    <div class="card test-input">
+      <h3>Saved macro</h3>
+      <div class="row"><select id="testFile" aria-label="Macro file"></select><button id="testRun">Run macro</button></div>
+    </div>
+  </div>
+</section>

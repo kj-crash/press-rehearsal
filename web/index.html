@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Press Rehearsal</title>
+  <style>
+    :root { color-scheme: dark; font: 15px system-ui, sans-serif; --bg:#11151b; --panel:#1b222b; --line:#35414e; --accent:#67d5a5; }
+    body { max-width:1100px; margin:0 auto; padding:18px; background:var(--bg); color:#edf3f8; }
+    h1 { margin:0 0 4px; } h2 { margin:0 0 10px; font-size:1.05rem; }
+    .muted { color:#a7b5c2; } .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); }
+    section { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px; }
+    button, input, select, textarea { font:inherit; border-radius:6px; border:1px solid var(--line); padding:8px; background:#0e1319; color:inherit; }
+    button { cursor:pointer; background:#263341; } button:hover { border-color:var(--accent); } button.primary { background:#176b53; border-color:#2a9d78; }
+    button.warn { background:#68432b; } button:disabled { opacity:.5; cursor:not-allowed; }
+    .row { display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin:7px 0; }
+    .keys { display:grid; grid-template-columns:repeat(auto-fit,minmax(54px,1fr)); gap:5px; } .keys button { padding:10px 4px; }
+    .dpad { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; max-width:260px; margin:10px auto; }
+    .dpad button { min-height:48px; font-size:1.1rem; } .dpad .blank { visibility:hidden; }
+    .quick { display:flex; flex-wrap:wrap; gap:6px; } .quick button { flex:1 1 90px; }
+    details { margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+    summary { cursor:pointer; color:var(--accent); }
+    textarea { width:100%; min-height:190px; box-sizing:border-box; font-family:ui-monospace,monospace; }
+    pre { white-space:pre-wrap; background:#0b0f14; border:1px solid var(--line); padding:8px; border-radius:6px; min-height:50px; }
+    #status.ok { color:var(--accent); } #status.bad { color:#ff9b8f; }
+  </style>
+</head>
+<body>
+  <h1>Press Rehearsal</h1>
+  <div class="muted">Full HID control and named macro sets. Macros are optional and editable.</div>
+  <p id="status">Loading…</p>
+  <div class="grid">
+    <section>
+      <h2>Connection</h2>
+      <div class="row"><button class="primary" id="power">Power on PS5</button><button id="refresh">Refresh status</button></div>
+      <div class="row"><input id="token" type="password" placeholder="service token (if enabled)" size="28"><button id="saveToken">Remember token locally</button></div>
+      <pre id="readout">—</pre>
+    </section>
+    <section>
+      <h2>Test surface</h2>
+      <div class="muted">These controls send real input to the PS5. Use them to verify one key or the selected macro before building an automation.</div>
+      <div class="row"><label>Test key <select id="testKey"></select></label><button class="primary" id="sendTestKey">Send one key</button></div>
+      <div class="row"><button id="testMacro">Run selected macro</button><button id="cancelTest">Cancel queued test</button></div>
+      <pre id="testResult">No test sent.</pre>
+    </section>
+    <section>
+      <h2>Quick controls</h2>
+      <div class="muted">Use the pad for normal navigation. Quick moves send a batch, so you do not have to press Up ten times.</div>
+      <div class="dpad">
+        <span class="blank">.</span><button data-quick="up">▲</button><span class="blank">.</span>
+        <button data-quick="left">◀</button><button data-key="enter">X / Enter</button><button data-quick="right">▶</button>
+        <span class="blank">.</span><button data-quick="down">▼</button><span class="blank">.</span>
+      </div>
+      <div class="row"><label>Current slot <input id="currentSlot" type="number" min="1" max="64" value="1" size="4"></label><label>Move to slot # <input id="targetSlot" type="number" min="1" max="64" value="7" size="4"></label><button class="primary" id="moveSlot">Move</button></div>
+      <div class="quick"><button data-key="escape">Circle / Back</button><button data-key="pause">PS / Home</button></div>
+      <h2>PS5 buttons</h2>
+      <div class="quick"><button data-key="enter">Cross / X</button><button data-key="escape">Circle / O</button><button data-key="triangle">F1 / Triangle</button><button data-key="square">F2 / Square</button><button data-key="options">F3 / Options</button><button data-key="ps">Pause / PS</button><button data-key="back">Backspace / Back</button><button data-key="create">Print Screen / Create</button></div>
+      <h2>Text entry</h2>
+      <div class="row"><input id="text" placeholder="7156 or keyboard text" size="28"><button class="primary" id="sendText">Send text</button></div>
+      <div class="row"><label>Inter-key delay <input id="delay" type="number" min="0" max="10" step="0.05" value="0.1" size="5"> s</label></div>
+      <details><summary>Advanced: full key palette</summary><div class="keys" id="keyGrid"></div></details>
+    </section>
+    <section>
+      <h2>Macro sets</h2>
+      <div class="row"><select id="macro"><option>Select a macro file…</option></select><button id="loadMacro">Load selected file</button><button class="primary" id="runMacro">Run selected</button></div>
+      <div class="muted" id="macroState">No macro file open. Macro contents stay hidden until you load a file.</div>
+      <div class="row"><input id="newName" placeholder="new set name" pattern="[A-Za-z0-9_.-]+"><button id="newMacro">New set</button><button class="warn" id="deleteMacro">Delete</button></div>
+      <details><summary>Advanced: edit this macro as JSON</summary>
+        <div class="muted">Each row is <code>{"key":"up","wait":0.5,"count":1}</code>. Every saved macro set remains its own file.</div>
+        <textarea id="steps" spellcheck="false">[]</textarea>
+        <div class="row"><button class="primary" id="saveMacro">Save selected set</button><button id="cancelJob">Cancel queued job</button></div>
+      </details>
+    </section>
+  </div>
+  <script>
+    const $ = id => document.getElementById(id), api = '/api/v1';
+    let jobId = null;
+    function headers() { const t = $('token').value || localStorage.psKeyboardToken || ''; return t ? {'Authorization':'Bearer '+t,'Content-Type':'application/json'} : {'Content-Type':'application/json'}; }
+    async function call(path, opts={}) { opts.headers = {...headers(), ...(opts.headers||{})}; const r=await fetch(api+path,opts); const d=await r.json(); if(!r.ok) throw Error(d.error||r.status); return d; }
+    function show(message, bad=false) { $('status').textContent=message; $('status').className=bad?'bad':'ok'; }
+    async function status() { try { const d=await call('/status'); $('readout').textContent=JSON.stringify(d,null,2); show(d.supported?'Keyboard transport ready':'Transport not currently detected'); } catch(e) { show(e.message,true); } }
+    async function macros() { const d=await call('/macros'); $('macro').innerHTML='<option value="">Select a macro file…</option>'+d.macros.map(n=>`<option value="${n}">${n}.json</option>`).join(''); $('steps').value=''; $('macroState').textContent='No macro file open. Macro contents stay hidden until you load a file.'; $('saveMacro').disabled=true; $('deleteMacro').disabled=true; }
+    async function load() { const n=$('macro').value; if(!n)return show('Select a macro file first',true); const d=await call('/macros/'+encodeURIComponent(n)); $('steps').value=JSON.stringify(d.steps,null,2); $('macroState').textContent='Open: '+n+'.json'; $('saveMacro').disabled=false; $('deleteMacro').disabled=false; }
+    async function run() { const n=$('macro').value; try { const d=await call('/macros/'+encodeURIComponent(n)+'/run',{method:'POST',body:'{}'}); jobId=d.job_id; show('Queued '+n+' ('+jobId+')'); } catch(e){show(e.message,true);} }
+    async function sendKeys(keys) { try { await call('/keys',{method:'POST',body:JSON.stringify({keys,inter_key_delay:+$('delay').value})}); show('Sent: '+keys.join(' ')); } catch(e){show(e.message,true);} }
+    async function moveSlot() { const from=Math.max(1,Math.min(64,parseInt($('currentSlot').value||'1',10))), to=Math.max(1,Math.min(64,parseInt($('targetSlot').value||'1',10))); const delta=to-from; if(!delta){show('Already on slot '+to);return;} await sendKeys(Array(Math.abs(delta)).fill(delta>0?'down':'up')); $('currentSlot').value=to; }
+    const nav=['up','down','left','right','enter','cross','escape','pause','triangle','square','options','ps','back','create','share','return','select','tab','backspace','delete','space','home','end','page_up','page_down','insert','caps_lock','num_lock','print_screen','scroll_lock','application','mute','volume_up','volume_down'];
+    const letters='abcdefghijklmnopqrstuvwxyz'.split(''), digits='1234567890'.split('');
+    const keypad=['keypad_slash','keypad_asterisk','keypad_minus','keypad_plus','keypad_enter','keypad_1','keypad_2','keypad_3','keypad_4','keypad_5','keypad_6','keypad_7','keypad_8','keypad_9','keypad_0','keypad_decimal'];
+    const functions=Array.from({length:24},(_,i)=>'f'+(i+1));
+    [...nav,...letters,...digits,...keypad,...functions].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.dataset.key=k;b.onclick=()=>sendKeys([k]);$('keyGrid').append(b);});
+    [...nav,...letters,...digits,...keypad,...functions].forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=k;$('testKey').append(o);});
+    document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>sendKeys([b.dataset.key]));
+    document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>quick(b.dataset.quick));
+    $('moveSlot').onclick=moveSlot;
+    $('sendTestKey').onclick=async()=>{const k=$('testKey').value;try{await sendKeys([k]);$('testResult').textContent='Sent one key: '+k;}catch(e){$('testResult').textContent=e.message;}};
+    $('testMacro').onclick=async()=>{try{const n=$('macro').value,d=await call('/macros/'+encodeURIComponent(n)+'/run',{method:'POST',body:'{}'});jobId=d.job_id;$('testResult').textContent='Queued test macro '+n+' ('+jobId+')';}catch(e){$('testResult').textContent=e.message;}};
+    $('cancelTest').onclick=async()=>{if(!jobId)return $('testResult').textContent='No queued test';try{await call('/jobs/'+jobId+'/cancel',{method:'POST',body:'{}'});$('testResult').textContent='Cancel requested for '+jobId;}catch(e){$('testResult').textContent=e.message;}};
+    $('power').onclick=async()=>{try{const d=await call('/power/on',{method:'POST',body:'{}'});show(d.message||'Power-on sent');}catch(e){show(e.message,true);}};
+    $('refresh').onclick=status; $('macro').onchange=()=>{ $('steps').value=''; $('macroState').textContent=$('macro').value?'Selected '+$('macro').value+'.json. Press Load to view it.':'No macro file open.'; $('saveMacro').disabled=true; $('deleteMacro').disabled=true; }; $('loadMacro').onclick=load; $('runMacro').onclick=run;
+    $('sendText').onclick=()=>sendText(); $('text').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sendText();}};
+    async function sendText(){try{await call('/text',{method:'POST',body:JSON.stringify({text:$('text').value,key_delay:+$('delay').value})});show('Text sent');}catch(e){show(e.message,true);}}
+    $('saveToken').onclick=()=>{localStorage.psKeyboardToken=$('token').value;show('Token remembered in this browser');};
+    $('newMacro').onclick=()=>{const n=$('newName').value.trim();if(!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,47}$/.test(n))return show('Use a simple macro name',true);$('macro').innerHTML+=`<option>${n}</option>`;$('macro').value=n;$('steps').value='[]';$('saveMacro').disabled=false;$('deleteMacro').disabled=false;};
+    $('saveMacro').onclick=async()=>{try{const n=$('macro').value,d=await call('/macros/'+encodeURIComponent(n),{method:'POST',body:JSON.stringify({steps:JSON.parse($('steps').value)})});$('steps').value=JSON.stringify(d.steps,null,2);show('Saved '+n);await macros();$('macro').value=n;}catch(e){show(e.message,true);}};
+    $('deleteMacro').onclick=async()=>{const n=$('macro').value;try{await fetch(api+'/macros/'+encodeURIComponent(n),{method:'DELETE',headers:headers()});show('Deleted '+n);await macros();}catch(e){show(e.message,true);}};
+    $('cancelJob').onclick=async()=>{if(!jobId)return show('No queued job');try{await call('/jobs/'+jobId+'/cancel',{method:'POST',body:'{}'});show('Cancel requested');}catch(e){show(e.message,true);}};
+    if(localStorage.psKeyboardToken)$('token').value=localStorage.psKeyboardToken;
+    macros().then(status).catch(e=>show(e.message,true)); setInterval(status,3000);
+  </script>
+</body>
+</html>

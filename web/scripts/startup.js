@@ -1,0 +1,10 @@
+renderCustomCheckSettings(); renderCustomBadges();
+(async()=>{await remoteChecksReady; for(const item of customChecks) if(customCheckValid(item)) await runCustomCheck(item.id);})();
+setInterval(()=>{if(!document.hidden) renderCustomBadges();},15000);
+refreshHealth();
+setInterval(()=>{if(!document.hidden) refreshHealth();},15000);
+if(powerSlots.some(key=>toggleShortcuts.includes(key))) refreshPower();
+setInterval(()=>{if(powerSlots.some(key=>toggleShortcuts.includes(key)) && !document.hidden && !$('remote').hidden) refreshPower();},15000);
+perform(async()=>{ await loadFiles(); openDefaultMacro(); });
+perform(loadReliability);
+perform(loadPayloads);

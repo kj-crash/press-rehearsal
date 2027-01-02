@@ -1,0 +1,93 @@
+<section id="macros" aria-labelledby="macrosTitle" hidden>
+  <div class="view-heading">
+    <h2 id="macrosTitle">Macros</h2>
+    <p>Save reusable sequences of keys and actions for any paired device.</p>
+  </div>
+  <div class="macro-workspace">
+    <div class="card macro-library">
+      <h3>Macro library</h3>
+      <p id="macroListStatus" role="status" aria-live="polite">Loading macros…</p>
+      <button id="macroListRetry" type="button" hidden>Retry loading macros</button>
+      <div class="row" id="macroListControls" aria-busy="true">
+        <label class="macro-select-label">Saved macro<select id="macroSelect" disabled></select></label>
+        <button id="openMacro" disabled>Edit</button>
+        <button id="runSelectedMacro" class="primary" disabled>Run</button>
+        <small id="macroLastResult" role="status"></small>
+      </div>
+      <details class="library-section macro-history" id="macroHistoryDetails">
+        <summary>Run history</summary>
+        <p id="macroHistoryEmpty">No recent macro runs.</p>
+        <ol id="macroHistory" aria-label="Recent runs, newest first" aria-live="polite" hidden></ol>
+      </details>
+      <section class="library-section create-section">
+      <h4>Create</h4>
+      <form class="row" id="newMacro">
+        <label class="macro-name-label">New macro name<input id="newName" placeholder="macro-name" required pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,47}"></label>
+        <button id="newMacroSubmit" disabled>Create macro</button>
+      </form>
+      </section>
+      <section class="library-section">
+        <h4>Recording</h4>
+        <div class="library-tools-content">
+          <div class="row" aria-label="Recording">
+            <button id="recordMacro" type="button" disabled>Start recording</button>
+            <button id="stopRecording" type="button" disabled>Stop recording</button>
+            <label class="boolean-control"><input id="recordSends" type="checkbox" checked><span>Send recorded presses to the active device</span></label>
+          </div>
+        </div>
+      </section>
+      <section class="library-section">
+        <h4>Files and management</h4>
+        <div class="library-tools-content">
+          <div class="library-file-actions" role="group" aria-label="Files and management">
+            <button id="exportMacro" type="button" disabled>Export</button>
+            <button id="importMacroButton" type="button">Import</button><input id="importMacro" type="file" accept="application/json" hidden>
+            <button id="backupMacros" type="button">Backup</button>
+            <button id="duplicate" type="button" disabled>Duplicate</button>
+            <button id="delete" type="button" disabled>Delete</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <p class="card" id="macroEmpty" role="status" hidden>Create a macro to start adding steps.</p>
+    <div class="card" id="editor" hidden>
+      <div class="macro-editor-heading">
+        <h3 id="filename"></h3>
+        <small id="macroSummary"></small>
+        <button id="saveTop" class="primary" type="button">Save macro</button>
+      </div>
+      <p id="holdHelp">Wait first delays an action. Leave Hold blank to keep the key down until a Release step. Detection-aware taps can use different press counts for different device states.</p>
+      <section class="macro-wake-panel" aria-labelledby="macroWakeTitle">
+        <h4 id="macroWakeTitle">Target and wake</h4>
+        <p>Choose where this macro runs. If wake is enabled, Press Rehearsal sends wake, then waits for the target PS5 to become reachable before starting the steps.</p>
+        <div class="row" id="macroWakeOptions">
+          <label>Target device<select id="macroDevice"><option value="">Use active device</option></select></label>
+          <label class="boolean-control"><input id="wakeBeforeMacro" type="checkbox"><span>Wake before running</span></label>
+          <label>Wait up to (seconds)<input id="wakeTimeout" type="number" min="5" max="900" value="90"></label>
+          <label>Extra delay after reachable (seconds)<input id="wakeFixedDelay" type="number" min="0" max="180" value="0"></label>
+        </div>
+      </section>
+      <section class="macro-wake-panel" aria-labelledby="macroGuardTitle">
+        <h4 id="macroGuardTitle">Safety check</h4>
+        <p id="macroGuardHint">The server checks the required state before running this macro.</p>
+        <div class="row" id="macroGuardOptions">
+          <label>Check<select id="macroGuardCheck" aria-describedby="macroGuardHint"><option value="">No safety check</option></select></label>
+          <label>Required state<select id="macroGuardState"><option value="reachable">Available</option><option value="unreachable">Unavailable</option></select></label>
+          <label class="boolean-control"><input id="macroGuardIgnore" type="checkbox"><span>Run if check is unknown</span></label>
+        </div>
+      </section>
+      <div class="editor-modes" role="group" aria-label="Macro editor mode">
+        <button id="visualMode" aria-pressed="true" aria-controls="steps">Visual editor</button>
+        <button id="advancedMode" aria-pressed="false" aria-controls="advanced">JSON</button>
+      </div>
+      <div id="steps"></div>
+      <div id="advanced" hidden><textarea id="json" aria-label="Macro JSON" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+      <div class="row toolbar">
+        <button id="add">Add step</button>
+        <button id="undo" type="button" disabled>Undo</button>
+        <button id="discard">Discard changes</button>
+        <button id="save" class="primary">Save macro</button>
+      </div>
+    </div>
+  </div>
+</section>

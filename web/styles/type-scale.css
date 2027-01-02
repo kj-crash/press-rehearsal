@@ -1,0 +1,22 @@
+  /* Shared type scale for the app's forms and section headings. */
+  main select,
+  main input:not([type=checkbox]):not([type=file]),
+  main textarea { font-size: .85rem !important; }
+  main select,
+  main input:not([type=checkbox]):not([type=file]),
+  main textarea,
+  main button { min-height: 44px; line-height: 1.25; }
+  main select { text-overflow: ellipsis; }
+  main label { min-width: 0; }
+  #remoteSettings :is(.macro-button-setting label, .shortcut-setting label, .remote-display-settings > label, .health-settings label) {
+    font-size: .83rem;
+    font-weight: 600;
+  }
+  #remoteSettings :is(h3, .remote-device-options legend, .remote-macro-options legend, .health-settings legend) {
+    font-size: .9rem;
+    font-weight: 650;
+  }
+  #remoteSettings :is(.shortcut-setting button, .shortcut-actions button, .macro-button-actions button, .macro-button-setting button) {
+    font-size: .83rem;
+    font-weight: 620;
+  }

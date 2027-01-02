@@ -1,0 +1,49 @@
+{
+  "name": "prkey",
+  "version": "0.1.0",
+  "transport": "bluetooth-hid",
+  "web": "/",
+  "endpoints": {
+    "status": {"method": "GET", "path": "/api/v1/status"},
+    "devices": {"method": "GET", "path": "/api/v1/devices"},
+    "device_action": {"method": "POST", "path": "/api/v1/devices", "body": {"action": "select", "device": "AA:BB:CC:DD:EE:FF"}},
+    "keys": {
+      "method": "POST",
+      "path": "/api/v1/keys",
+      "body": {"keys": ["up", "right", "enter", "a", "7"], "inter_key_delay": 0.1}
+    },
+    "text": {
+      "method": "POST",
+      "path": "/api/v1/text",
+      "body": {"text": "7156", "key_delay": 0.1}
+    },
+    "macros": {"method": "GET", "path": "/api/v1/macros"},
+    "macro_history": {"method": "GET", "path": "/api/v1/macro-history"},
+    "log_keypresses": {"method": "POST", "path": "/api/v1/log/keypresses", "body": {"enabled": true}},
+    "notification_status": {"method": "GET", "path": "/api/v1/notifications"},
+    "send_notification": {"method": "POST", "path": "/api/v1/notifications", "body": {"title": "Reminder", "message": "Dinner is ready"}},
+    "macro": {"method": "GET", "path": "/api/v1/macros/{name}"},
+    "save_macro": {"method": "POST", "path": "/api/v1/macros/{name}", "body": {"steps": [], "options": {"wake": false, "timeout": 90, "fixed_delay": 0, "guard_check": "", "guard_state": "reachable", "guard_ignore": false}}},
+    "export_macro": {"method": "GET", "path": "/api/v1/macros/{name}/export"},
+    "import_macro": {"method": "POST", "path": "/api/v1/macros/import", "body": {"macro": {"name": "new-set", "steps": []}}},
+    "backup": {"method": "GET", "path": "/api/v1/backup"},
+    "remote_config": {"method": "GET", "path": "/api/v1/remote-config", "returns": {"configured": true, "config": {}, "revision": "revision token"}},
+    "save_remote_config": {"method": "POST", "path": "/api/v1/remote-config", "body": "Full config object from GET, with intended edits and _revision set to the GET revision", "conflict_status": 409, "missing_revision_status": 428},
+    "restore_backup": {"method": "POST", "path": "/api/v1/backup/restore", "body": {"mode": "merge", "backup": {}}},
+    "recording": {"method": "POST", "path": "/api/v1/recording", "body": {"action": "start", "send_keys": true}},
+    "wait_hen": {"action": "wait_hen", "wait": 0, "timeout": 15, "on_timeout": "stop"},
+    "poll_saved_check": {"action": "poll_check", "wait": 0, "check_id": "saved-check-id", "check_ip": "192.168.1.50", "check_port": "", "timeout": 30, "poll_interval": 1},
+    "macro_connect_device": {"action": "connect_device", "device": "AA:BB:CC:DD:EE:FF", "wait": 0},
+    "macro_disconnect_device": {"action": "disconnect_device", "device": "AA:BB:CC:DD:EE:FF", "wait": 0},
+    "duplicate_macro": {"method": "POST", "path": "/api/v1/macros/{name}/duplicate", "body": {"name": "new-set"}},
+    "delete_macro": {"method": "DELETE", "path": "/api/v1/macros/{name}"},
+    "run_macro": {"method": "POST", "path": "/api/v1/macros/{name}/run"},
+    "shortcut_home": {"method": "POST", "path": "/api/v1/shortcut/home"},
+    "shortcut_control_center": {"method": "POST", "path": "/api/v1/shortcut/control-center"},
+    "payloads": {"method": "GET", "path": "/api/v1/payloads"},
+    "start_payload": {"method": "POST", "path": "/api/v1/payloads/start", "body": {"id": "shadowmountplus", "update": false}},
+    "power_on": {"method": "POST", "path": "/api/v1/power/on"},
+    "halt": {"method": "POST", "path": "/api/v1/macros/stop"},
+    "cancel": {"method": "POST", "path": "/api/v1/jobs/{id}/cancel"}
+  }
+}

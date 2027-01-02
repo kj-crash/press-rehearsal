@@ -1,0 +1,23 @@
+<section id="log" aria-labelledby="logTitle" hidden>
+  <div class="view-heading"><h2 id="logTitle">Activity log</h2><p>Recent service activity and errors. Entries are kept in memory until the service restarts.</p></div>
+  <div class="card">
+    <div class="log-summary" aria-label="Activity status">
+      <div><small>Current phase</small><strong id="logPhase">Loading…</strong></div>
+      <div><small>Last error</small><strong id="logLastError">None</strong></div>
+    </div>
+    <div class="row log-toolbar">
+      <small id="logStatus" class="log-status" role="status">Loading…</small>
+      <div class="row">
+        <button type="button" id="logFollow" aria-pressed="true">Pause</button>
+        <button type="button" id="logRefresh">Refresh</button>
+        <button type="button" id="logDownload">Download</button>
+        <button type="button" id="logClear">Clear</button>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" id="logKeypresses" aria-pressed="false" disabled>Log keypresses</button>
+      <small id="logKeypressStatus">Off by default. Keep off while entering passwords.</small>
+    </div>
+    <div id="logOutput" class="log-output" role="log" aria-label="Service activity" tabindex="0"></div>
+  </div>
+</section>

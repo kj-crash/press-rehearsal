@@ -1,0 +1,237 @@
+  .remote-tools {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding-top: 8px;
+    border-top: 1px solid #313a4a;
+  }
+
+  #customizeRemote {
+    justify-self: end;
+    min-height: 44px;
+    padding-inline: 9px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--accent);
+    font-size: .82rem;
+  }
+
+  #customizeRemote:hover,
+  #customizeRemote[aria-expanded="true"] {
+    background: var(--accent-soft);
+  }
+
+  .remote-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .remote-shortcuts button {
+    min-width: 0;
+    min-height: 50px;
+    padding: 8px 5px;
+    border-color: #344154;
+    background: #151c29;
+    box-shadow: 0 2px 0 #0a111baa;
+    font-size: .83rem;
+    overflow-wrap: anywhere;
+  }
+  .remote-shortcuts button.empty-shortcut-slot {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .empty-shortcuts {
+    grid-column: 1 / -1;
+    padding: 10px 0;
+  }
+
+  .remote-settings {
+    padding-top: 12px;
+    border-top: 1px solid var(--edge);
+  }
+
+  .remote-settings p {
+    margin: 0 0 14px;
+    font-size: .85rem;
+  }
+  .remote-display-settings { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--edge); }
+  .remote-settings h3 { margin-bottom: 10px; font-size: .9rem; }
+  .remote-display-settings > label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, 1.5fr);
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 9px;
+  }
+  .remote-display-settings > label select { width: 100%; min-width: 0; }
+  .health-settings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 0;
+    min-width: 0;
+    border: 0;
+  }
+  .health-settings label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    background: var(--panel);
+    font-size: .78rem;
+    font-weight: 650;
+  }
+  .health-settings button { min-height:38px; padding:7px 12px; font-size:.8rem; }
+  .health-settings button[aria-pressed="false"] { color:var(--muted); background:var(--field); }
+  .custom-checks { margin-top: 16px; }
+  .custom-checks h3 { margin: 0 0 8px; }
+  .custom-checks p { margin: 0 0 12px; font-size: .85rem; }
+  .custom-check-entry { display: grid; gap: 12px; margin: 12px 0; padding: 14px; border: 1px solid var(--edge); border-radius: 14px; background: var(--field); }
+  .custom-check-entry label { display: grid; gap: 6px; min-width: 0; color: var(--text); font-size: .8rem; font-weight: 650; }
+  .custom-check-entry input:not([type=checkbox]) { width: 100%; min-width: 0; }
+  .custom-check-entry .custom-check-name, .custom-check-entry .custom-check-actions { grid-column: 1 / -1; }
+  .custom-check-entry .custom-check-status { grid-column: 1 / -1; }
+  .custom-check-entry .custom-check-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding-top: 4px; border-top: 1px solid var(--edge); }
+  #setup .custom-check-entry .custom-check-actions label { display: flex; align-items: center; gap: 7px; margin-right: auto; white-space: nowrap; }
+  .custom-check-entry button, #addCustomCheck { min-height: 38px; padding: 7px 12px; font-size: .8rem; }
+  .custom-check-entry .custom-check-actions button:last-child { border-color: #633845; color: var(--danger); }
+  button.custom-check-badge { min-height: 31px; padding: 4px 9px; border-radius: 10px; font-size: .72rem; font-weight: 650; }
+
+  .remote-device-options,
+  .remote-macro-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    min-width: 0;
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+  }
+
+  .remote-device-options legend,
+  .remote-macro-options legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-size: .9rem;
+    font-weight: 650;
+  }
+
+  .remote-device-options p,
+  .remote-macro-options p {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+
+  .remote-device-options label,
+  .remote-macro-options label {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 6px;
+    min-width: 0;
+    padding: 7px 8px;
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    background: var(--panel);
+    font-size: .8rem;
+  }
+
+  .remote-device-options select,
+  .remote-macro-options select {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 7px;
+    font-size: .82rem;
+  }
+
+  .conditional-action-settings {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    min-width: 0;
+    padding-top: 4px;
+  }
+  .conditional-action-settings label { min-width: 0; }
+
+  @media (max-width: 480px) {
+    .remote-display-settings > label { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .remote-device-options, .remote-macro-options { grid-template-columns: minmax(0, 1fr); }
+    .remote-device-options p, .remote-device-options legend,
+    .remote-macro-options p, .remote-macro-options legend,
+    .remote-macro-options #macroButtonSettings,
+    .remote-macro-options .macro-button-actions { grid-column: 1; }
+    .remote-macro-options .macro-button-setting { grid-template-columns: minmax(0, 1fr) 58px auto; }
+    .remote-macro-options .macro-button-setting button { padding-inline: 8px; }
+    .conditional-action-settings { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .shortcut-settings {
+    display: grid;
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+
+  .shortcut-setting {
+    display: flex;
+    align-items: end;
+    gap: 6px;
+  }
+
+  .shortcut-setting label {
+    flex: 1;
+    min-width: 0;
+    font-size: .78rem;
+  }
+
+  .shortcut-setting select {
+    display: block;
+    width: 100%;
+    font-size: .78rem;
+  }
+
+  .shortcut-setting button,
+  .shortcut-actions button {
+    min-height: 44px;
+    padding-inline: 9px;
+    font-size: .78rem;
+  }
+
+  .shortcut-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  #macroButtonSettings { display: grid; gap: 9px; margin-bottom: 9px; }
+  .remote-macro-options #macroButtonSettings, .remote-macro-options .macro-button-actions { grid-column: 1 / -1; }
+  .remote-macro-options .macro-button-setting { display: grid; grid-template-columns: minmax(0, 1fr) minmax(85px, .65fr) auto; align-items: end; gap: 6px; }
+  .remote-macro-options .macro-button-setting label { display: grid; gap: 4px; padding: 0; border: 0; background: none; font-size: .78rem; }
+  .remote-macro-options .macro-button-setting select { width: 100%; font-size: .78rem; }
+  .remote-macro-options .macro-button-setting button { min-height: 44px; padding-inline: 9px; font-size: .78rem; }
+  .macro-icon-picker { position: relative; }
+  .macro-icon-field { display: grid; gap: 4px; min-width: 0; font-size: .83rem; font-weight: 600; }
+  .macro-icon-picker > summary { display: grid; place-items: center; min-height: 44px; border: 1px solid var(--edge); border-radius: 10px; background: var(--field); cursor: pointer; list-style: none; }
+  .macro-icon-picker > summary::-webkit-details-marker { display: none; }
+  .macro-icon-picker svg { width: 20px; height: 20px; }
+  .macro-icon-list { position: absolute; z-index: 5; top: calc(100% + 6px); right: 0; display: grid; grid-template-columns: repeat(4, 44px); gap: 4px; max-height: min(45dvh, 350px); overflow-y: auto; overscroll-behavior: contain; padding: 8px; border: 1px solid var(--edge); border-radius: 12px; background: #151c29; box-shadow: 0 10px 30px #000a; }
+  .macro-icon-list button { display: grid; place-items: center; min-width: 44px; padding: 0; }
+  .macro-icon-list button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  #macroButtonSettings .shortcut-setting { align-items: stretch; }
+  #macroButtonSettings .shortcut-setting > select { flex: 1 1 0; min-width: 0; }
+  #macroButtonSettings .shortcut-setting > select + select { flex: 0 0 105px; }
+  #addMacroButton { min-height: 38px; width: auto; padding: 6px 12px; font-size: .8rem; }
+  .macro-button-actions { display: flex; gap: 7px; }
+  .macro-button-actions button { min-height: 38px; padding: 6px 12px; font-size: .8rem; }
+  @media (pointer: coarse) {
+    .custom-check-entry button, #addCustomCheck, #addMacroButton, .health-settings button { min-height: 44px; }
+  }
+  button[data-hold-action], button[data-hold-action] * {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }

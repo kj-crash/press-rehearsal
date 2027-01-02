@@ -1,0 +1,13 @@
+{
+  "listen": "0.0.0.0:8765",
+  "ps5_bluetooth_address": "",
+  "keyboard_bluetooth_address": "",
+  "wake_socket": "/run/prkey-wake.sock",
+  "power_on_delay_seconds": 15,
+  "max_sequence_keys": 128,
+  "max_text_length": 64,
+  "macros": {
+    "boot": "config/macros/boot.json",
+    "power_off": "config/macros/power-off.json"
+  }
+}

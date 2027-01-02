@@ -1,0 +1,20 @@
+<section id="pair" aria-labelledby="pairTitle" hidden>
+  <div class="view-heading"><h2 id="pairTitle">Pair</h2><p>Choose a device and pair the keyboard. Saved device settings remain available here.</p></div>
+  <div class="card setup-wizard">
+    <div class="setup-steps" role="group" aria-label="Pairing steps">
+      <button type="button" data-setup-step="0" aria-current="step"><span class="setup-step-index" aria-hidden="true">1</span>Device</button>
+      <button type="button" data-setup-step="1"><span class="setup-step-index" aria-hidden="true">2</span>Controller</button>
+      <button type="button" data-setup-step="2"><span class="setup-step-index" aria-hidden="true">3</span>Keyboard</button>
+    </div>
+    <div class="setup-body">
+      <div class="setup-page" id="setupConsole">
+        <label>Device type<select id="setupDeviceType"><option value="ps5">PS5</option><option value="tv">Android TV / Google TV</option></select></label>
+        <div id="setupPs5Network"><div class="setup-page-heading"><h3>Console network</h3><p>Find the IPv4 address on your PS5 under Settings → Network → Connection Status → View Connection Status.</p></div><div class="setup-network-fields"><label>PS5 IPv4 address<input id="setupIp" autocomplete="off" spellcheck="false" placeholder="192.168.1.50"></label><label>Boot delay (seconds)<input id="setupDelay" type="number" min="1" max="180" value="20"></label></div><div class="row"><button type="button" id="setupCheck">Check connection</button><p id="setupCheckResult" role="status"></p></div></div>
+        <p id="setupTvIntro" hidden>Pair this keyboard with your TV. No PS5 or controller details are needed.</p>
+      </div>
+      <div class="setup-page" id="setupController" hidden><div class="setup-page-heading"><h3>Controller address</h3><p>Use a DualSense already paired with your PS5. Connect it to this server by USB, or hold Create + PS until it flashes and scan Bluetooth.</p></div><div class="row"><button type="button" id="setupUsb">Find USB controller</button><button type="button" id="setupScan">Scan Bluetooth</button><button type="button" id="setupScanStop" hidden>Stop scan</button></div><div class="row" id="setupDevices" role="status"></div><label class="setup-address">Controller Bluetooth address<input id="setupControllerMac" autocomplete="off" placeholder="AA:BB:CC:DD:EE:FF"></label></div>
+      <div class="setup-page" id="setupKeyboard" hidden><div class="setup-page-heading"><h3>Pair the keyboard</h3><p id="setupPairInstructions">On your PS5, open Settings → Accessories → General → Bluetooth Accessories. Start pairing here, then select this server’s keyboard.</p></div><div class="row"><button type="button" id="setupKeyboardCheck">Check keyboard</button><button type="button" id="setupPair">Start pairing</button><button type="button" id="setupPairCancel" hidden>Cancel pairing</button></div><p id="setupPairState" role="status"></p><div class="row setup-pair-code" id="setupPairCode" hidden><label>Six-digit code shown on TV<input id="setupPin" inputmode="numeric" maxlength="6" autocomplete="off"></label><button id="setupSendPin">Submit code</button></div><button type="button" id="setupPairConfirm" hidden>Confirm this device</button><div class="row" id="setupKnown"></div><label class="setup-address">Device Bluetooth address<input id="setupConsoleMac" autocomplete="off" placeholder="Filled in after pairing"></label></div>
+      <p id="setupNotice" role="status"></p><div class="setup-footer"><button type="button" id="setupBack" hidden>Back</button><button type="button" id="setupNext" class="primary">Continue</button></div>
+    </div>
+  </div>
+</section>

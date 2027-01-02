@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Press Rehearsal. Practice makes approximately perfect.">
+<title>Press Rehearsal</title>
+<link rel="icon" href="data:image/x-icon;base64,{{brand/favicon.ico}}">
+<style>
+<!-- include: styles/base.css -->
+
+<!-- include: styles/shell.css -->
+
+<!-- include: styles/controller.css -->
+
+<!-- include: styles/remote-customization.css -->
+
+<!-- include: styles/remote-keyboard.css -->
+
+<!-- include: styles/macro-library-and-test.css -->
+<!-- include: styles/macro-editor.css -->
+
+
+<!-- include: styles/setup-and-api.css -->
+<!-- include: styles/activity.css -->
+<!-- include: styles/type-scale.css -->
+</style>
+<body>
+<div class="app-shell">
+  <aside class="app-rail">
+    <header class="app-brand">
+      <img class="brand-mark" src="data:image/svg+xml;base64,{{brand/icon.svg}}" alt="">
+      <h1>Press Rehearsal</h1>
+    </header>
+    <nav class="app-nav" aria-label="Views">
+      <button type="button" data-view="remote" aria-pressed="true" aria-controls="remote"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 7h10.4c2.5 0 3.5 1.3 4 3.5l1 4.7c.5 2.1-1.6 3.4-3.2 2.1L16.5 15h-9L5 17.3c-1.6 1.3-3.7 0-3.2-2.1l1-4.7C3.3 8.3 4.3 7 6.8 7Z"/><path d="M7 9.5v4M5 11.5h4m7-1h.01m2 2h.01"/></svg><span>Remote</span></button>
+      <button type="button" data-view="macros" aria-pressed="false" aria-controls="macros"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h.01m3 0h5m-8 4h.01m3 0h5m-8 4h.01m3 0h5"/></svg><span>Macros</span></button>
+      <button type="button" data-view="test" aria-pressed="false" aria-controls="test"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6m-5 0v7l-5 7.6A2 2 0 0 0 6.7 21h10.6a2 2 0 0 0 1.7-3.4L14 10V3m-6.5 13h9"/></svg><span>Test</span></button>
+      <button type="button" data-view="setup" aria-pressed="false" aria-controls="setup"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8m4 0h4M4 12h3m4 0h9M4 17h10m4 0h2"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="17" r="2"/></svg><span>Settings</span></button>
+      <button type="button" data-view="pair" aria-pressed="false" aria-controls="pair"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 12h10M12 7v10"/><circle cx="12" cy="12" r="8"/></svg><span>Pair</span></button>
+      <button type="button" data-view="log" aria-pressed="false" aria-controls="log"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Log</span></button>
+    </nav>
+  </aside>
+  <div class="app-workspace">
+    <div class="app-bar">
+      <div class="app-bar-inner">
+        <div class="remote-health" aria-label="PS5 status">
+          <button type="button" id="stopMacro" title="Halt every in-flight macro, text send, or held-key action"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="5" width="10" height="10" rx="1.6"/></svg>Halt</button>
+          <small id="connection" role="status" title="Checking Bluetooth keyboard">BT</small>
+          <small class="health-badge" id="consoleStatus" data-state="unknown" title="Checking PS5 online state">PS5</small>
+          <button type="button" class="health-badge" id="henStatusBadge" data-state="unknown" title="Checking HEN state">HEN</button>
+          <span id="customHealthBadges"></span>
+          <small id="runState" role="status"></small>
+        </div>
+      </div>
+      <div id="remoteConfigError" role="alert" hidden>
+        <span id="remoteConfigErrorText"></span>
+        <button id="remoteConfigReload" type="button">Reload settings</button>
+      </div>
+    </div>
+    <main>
+<!-- include: views/remote.html -->
+<!-- include: views/macros.html -->
+<!-- include: views/test.html -->
+<!-- include: views/setup.html -->
+<!-- include: views/pair.html -->
+<!-- include: views/api.html -->
+<!-- include: views/log.html -->
+    </main>
+  </div>
+</div>
+<p id="feedback" role="status"></p>
+<dialog id="confirmAction" aria-labelledby="confirmTitle" aria-describedby="confirmDescription">
+  <form method="dialog">
+    <h2 id="confirmTitle"></h2>
+    <p id="confirmDescription"></p>
+    <div class="row">
+      <button value="cancel" autofocus>Cancel</button>
+      <button value="confirm" class="primary" id="confirmButton"></button>
+    </div>
+  </form>
+</dialog>
+<script>
+<!-- include: scripts/state.js -->
+<!-- include: scripts/http.js -->
+<!-- include: scripts/api-access.js -->
+<!-- include: scripts/ui.js -->
+<!-- include: scripts/key-queue.js -->
+<!-- include: scripts/log.js -->
+<!-- include: scripts/navigation.js -->
+<!-- include: scripts/setup.js -->
+<!-- include: scripts/remote-config.js -->
+<!-- include: scripts/remote-controls.js -->
+<!-- include: scripts/remote-keyboard.js -->
+<!-- include: scripts/macro-editor.js -->
+<!-- include: scripts/macro-library.js -->
+<!-- include: scripts/macro-recording.js -->
+<!-- include: scripts/macro-edit-actions.js -->
+<!-- include: scripts/input-test.js -->
+<!-- include: scripts/hen-and-payloads.js -->
+
+<!-- include: scripts/macro-run.js -->
+<!-- include: scripts/remote-text-and-notifications.js -->
+<!-- include: scripts/power.js -->
+<!-- include: scripts/health.js -->
+<!-- include: scripts/custom-checks.js -->
+<!-- include: scripts/startup.js -->
+</script>
+</body>
+</html>

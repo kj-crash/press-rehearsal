@@ -1,0 +1,5 @@
+# Live macro files belong to the DietPi configuration, not deployment archives.
+/config export-ignore
+# Keep workspace instructions and development records out of release archives.
+/AGENTS.md export-ignore
+/HANDOFF.md export-ignore

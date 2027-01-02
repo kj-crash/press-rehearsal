@@ -1,0 +1,44 @@
+<section id="setup" aria-labelledby="setupTitle" hidden>
+  <div class="view-heading">
+    <h2 id="setupTitle">Settings</h2>
+    <p>Configure badges, checks, automation access, and device settings.</p>
+  </div>
+  <section class="card device-management" aria-labelledby="deviceManagementTitle">
+    <h3 id="deviceManagementTitle">Active device</h3>
+    <p>Select a device on the Remote. To rename it, open Customize and choose Rename active device.</p>
+  </section>
+  <section class="card custom-checks" aria-labelledby="customChecksTitle">
+    <h3 id="customChecksTitle">Badges</h3>
+    <p>Choose, name, add, or remove the badges shown in the global bar. Built-in status badges and private network checks are managed together.</p>
+    <div class="health-settings" role="group" aria-label="Built-in badge visibility">
+      <button type="button" id="checkBluetooth" data-badge-key="bluetooth" aria-pressed="true">BT · Shown</button>
+      <button type="button" id="checkConsole" data-badge-key="console" aria-pressed="true">Device status · Shown</button>
+      <button type="button" id="checkHen" data-badge-key="hen" aria-pressed="false">HEN · Hidden</button>
+    </div>
+    <h4>Private checks</h4>
+    <p>Check a private IPv4 address. Leave port blank for ping, or enter a TCP port. Checks are saved on this installation and shared across browsers; tap a badge to recheck.</p>
+    <div id="customCheckSettings"></div>
+    <button id="addCustomCheck" type="button">+ Add check</button>
+  </section>
+  <section class="card detection-settings" id="henDetectionSettings" aria-labelledby="detectionTitle">
+    <h3 id="detectionTitle">HEN detection</h3>
+    <p>Optional PS5 detection for HEN-aware macros. It can confirm wake acknowledgement and whether the PS5 is online. Enable it only when the detection service is available on the active PS5.</p>
+    <div class="row">
+      <label class="boolean-control"><input id="henEnabled" type="checkbox"><span>Enable HEN detection</span></label>
+      <label>TCP port<input id="henPort" type="number" min="1" max="65535" value="9028"></label>
+      <button id="henSave" type="button">Save detection settings</button>
+      <button id="henStatus" type="button">Check HEN status</button>
+    </div>
+  </section>
+  <section class="card backup-restore" aria-labelledby="backupRestoreTitle">
+    <h3 id="backupRestoreTitle">Backup and restore</h3>
+    <p>Backup creates a private JSON file downloaded by this browser. It includes saved macros, macro wake and safety settings, the payload catalog, paired-device setup, HEN detection settings, remote layout and shortcuts, private checks, and keyboard reliability settings. It excludes credentials and the API token.</p>
+    <p>Restore reads a Press Rehearsal backup and writes its contents into this installation. <strong>Add or update only</strong> imports matching macros and payloads while keeping other saved items. <strong>Replace library</strong> removes macros absent from the backup and replaces the payload catalog if included. Both modes replace any settings included in the backup, including Remote customization and private checks. Private credentials remain unchanged. Refresh the page to see restored Remote settings.</p>
+    <div class="backup-restore-actions" role="group" aria-label="Backup and restore">
+      <button id="backupMacrosSettings" type="button">Backup</button>
+      <label>Restore behavior<select id="restoreMode"><option value="merge">Add or update only</option><option value="replace">Replace library</option></select></label>
+      <button id="restoreMacrosButton" type="button">Choose backup to restore</button><input id="restoreMacros" type="file" accept="application/json" hidden>
+    </div>
+  </section>
+  <!-- include: views/api.html -->
+</section>

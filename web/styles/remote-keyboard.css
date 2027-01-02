@@ -1,0 +1,203 @@
+  .keyboard-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    border-color: #3a4861;
+    background: #182131;
+    color: #e4ecf9;
+    font-size: .86rem;
+  }
+
+  .keyboard-action:not(:disabled):hover {
+    border-color: #687d9b;
+    background: #202c3e;
+  }
+
+  .keyboard-chevron {
+    width: 8px;
+    height: 8px;
+    margin-right: 3px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+
+  .keyboard-opened,
+  .keyboard-action[aria-expanded="true"] .keyboard-closed {
+    display: none;
+  }
+
+  .keyboard-action[aria-expanded="true"] .keyboard-opened {
+    display: inline;
+  }
+
+  .keyboard-action[aria-expanded="true"] .keyboard-chevron {
+    transform: rotate(225deg);
+  }
+
+  #remote .keyboard-drawer {
+    max-width: 720px;
+    margin: 16px auto 0;
+  }
+
+  #remoteTextForm, #remoteNotifyForm {
+    align-items: end;
+    flex-wrap: wrap;
+    margin: 16px 0 18px;
+  }
+
+  #remoteTextForm label, #remoteNotifyForm label {
+    flex: 1 1 170px;
+  }
+
+  #remoteTextForm input, #remoteNotifyForm input,
+  .keyboard-controls label > * {
+    display: block;
+    width: 100%;
+  }
+
+  .keyboard-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 10px;
+  }
+
+  .keyboard-controls > div {
+    grid-column: 1 / -1;
+  }
+
+  .keyboard-label {
+    margin: 0 0 6px;
+    font-size: .85rem;
+    font-weight: 650;
+  }
+
+  #mods button {
+    flex: 1;
+    max-width: 82px;
+  }
+
+  .keyboard-hint {
+    margin: 12px 0 15px;
+    font-size: .84rem;
+  }
+
+  .keyboard-drawer .palette {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    align-items: stretch;
+    gap: 7px;
+  }
+
+  .keyboard-drawer .palette button {
+    min-width: 0;
+    padding: 6px 4px;
+    font-size: .87rem;
+  }
+
+  .keyboard-drawer .palette-arrows {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(3, clamp(44px, 11cqw, 62px));
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 4px;
+    padding: 10px;
+    border: 1px solid var(--edge);
+    border-radius: 12px;
+    background: var(--field);
+  }
+
+  .keyboard-drawer .palette-arrows button {
+    font-size: 1.18rem;
+  }
+
+  @container (min-width: 680px) {
+    .keyboard-controls {
+      grid-template-columns: 1.3fr minmax(90px, 1fr) minmax(110px, 1.2fr);
+    }
+
+    .keyboard-controls > div {
+      grid-column: auto;
+    }
+  }
+
+  @container (max-width: 365px) {
+    #remote .handset {
+      gap: 12px;
+      border-radius: 28px;
+    }
+
+    .pad,
+    .face-pad {
+      padding: 4px;
+      gap: 2px;
+    }
+  }
+
+  @media (orientation: landscape) and (min-width: 600px) and (max-height: 650px) {
+    @container (min-width: 540px) {
+      #remote .view-heading,
+      #remote .handset {
+        width: min(100%, 820px);
+      }
+
+      #remote .view-heading {
+        margin-bottom: 10px;
+      }
+
+      #remote .view-heading h2 {
+        font-size: 1.55rem;
+      }
+
+      #remote .handset {
+        grid-template-columns: minmax(0, 1.45fr) minmax(194px, 1fr);
+        grid-template-areas: "top-actions tools" "deck tools" "bottom-actions tools" "customize customize";
+        gap: 8px 16px;
+        padding: 13px 16px;
+        border-radius: 25px;
+      }
+
+      #remote .handset:has(> .remote-macro-row:not([hidden])) {
+        grid-template-areas: "power power" "macro macro" "top-actions tools" "deck tools" "bottom-actions tools" "customize customize";
+      }
+
+      .remote-power {
+        grid-area: power;
+        margin-block-end: 28px;
+      }
+      .remote-macro-row { grid-area: power; margin-block-end: 28px; }
+      .ps-top-actions { grid-area: top-actions; }
+      .ps-bottom-actions { grid-area: bottom-actions; }
+      .controller-deck { grid-area: deck; }
+      #customizeRemote { grid-area: customize; }
+      .remote-settings { grid-column: 1 / -1; }
+      #remote .handset:has(.controller-deck.stacked) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas: "power power" "macro macro" "deck deck" "ps-left ps-right" "tools tools" "customize customize" "settings settings";
+      }
+      #remote .handset:has(.controller-deck.stacked) .remote-settings { grid-area: settings; }
+      .remote-tools {
+        grid-area: tools;
+        align-self: center;
+        padding: 0 0 0 13px;
+        border-top: 0;
+        border-inline-start: 1px solid #313a4a;
+      }
+
+      .controller-group {
+        max-width: 138px;
+      }
+
+      .pad,
+      .face-pad {
+        padding: 3px;
+        gap: 3px;
+      }
+
+      .remote-shortcuts button { min-height: 44px; }
+    }
+  }

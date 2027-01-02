@@ -1,0 +1,166 @@
+<section id="remote" aria-labelledby="remoteTitle">
+  <div class="view-heading"><h2 id="remoteTitle">Remote</h2></div>
+  <div id="remoteRecording" class="row recording-bar" role="status" hidden>
+    <div><strong>Recording</strong><small id="remoteRecordingMode"></small></div>
+    <div class="row"><button id="remoteStopRecording" type="button">Stop recording</button><button id="remoteCancelRecording" type="button">Cancel</button></div>
+  </div>
+  <div class="card handset" role="group" aria-label="Remote controls">
+    <div id="remoteMacroRow" class="remote-macro-row" role="group" aria-label="Macro buttons" hidden></div>
+    <div id="remotePower" class="remote-power" role="group" aria-label="Power controls" hidden>
+      <button type="button" data-power-shortcut="power_off" aria-label="Power off" title="Power off" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
+      </button>
+      <button type="button" data-power-shortcut="power_only" aria-label="Power on" title="Power on" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 3v8m5.3-5.3a8 8 0 1 1-10.6 0"/></svg>
+      </button>
+      <button type="button" data-power-shortcut="power_flow" aria-label="Power on with automation" title="Power on with automation" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 13h6l-1 8 9-10h-6z"/></svg>
+      </button>
+      <button type="button" data-power-shortcut="power_toggle" aria-label="Power toggle" title="Power toggle" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-13.5-4L4 8m0-4v4h4m-4 6a8 8 0 0 0 13.5 4l2.5-2m0 4v-4h-4"/></svg>
+      </button>
+      <button type="button" data-power-shortcut="power_toggle_boot" aria-label="Power toggle with automation" title="Power toggle with automation" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 0 0-13.5-4L4 8m0-4v4h4m-4 6a8 8 0 0 0 13.5 4l2.5-2m0 4v-4h-4m-3-8-2 4h3l-2 4"/></svg>
+      </button>
+    </div>
+    <div class="device-switcher" aria-label="Device selection">
+      <label class="sr-only" for="remoteDevice">Device</label><select id="remoteDevice" aria-label="Active device" tabindex="-1" aria-hidden="true"></select>
+      <div id="remoteDevices" class="device-badges" role="group" aria-label="Devices"></div>
+    </div>
+    <div class="ps-actions ps-top-actions">
+      <button type="button" class="ps-button" data-shortcut="home" aria-label="Home" title="Hold PS for Home"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5M9.5 20v-6h5v6"/></svg></button>
+    </div>
+    <div id="controllerDeck" class="controller-deck">
+      <div class="controller-group">
+        <div class="pad" role="group" aria-label="Direction pad">
+          <button type="button" data-key="up" aria-label="Up"><svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-4 4 4-4 4 4"/></svg></button>
+          <button type="button" data-key="left" aria-label="Left"><svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-4 4 4-4 4 4"/></svg></button>
+          <button type="button" class="select-key" data-key="enter" aria-label="Select">•</button>
+          <button type="button" data-key="right" aria-label="Right"><svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-4 4 4-4 4 4"/></svg></button>
+          <button type="button" data-key="down" aria-label="Down"><svg class="direction-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m-4 4 4-4 4 4"/></svg></button>
+        </div>
+      </div>
+      <div class="controller-group">
+        <div id="facePad" class="face-pad" role="group" aria-label="Face buttons">
+          <button type="button" class="face triangle" data-key="triangle" aria-label="Triangle">△</button>
+          <button type="button" class="face square" data-key="square" aria-label="Square">□</button>
+          <span class="face-center" aria-hidden="true"></span>
+          <button type="button" class="face circle" data-key="backspace" aria-label="Circle"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/></svg></button>
+          <button type="button" class="face cross" data-key="enter" aria-label="Cross">×</button>
+        </div>
+      </div>
+    </div>
+    <div class="tv-actions" role="group" aria-label="TV navigation">
+      <button type="button" data-key="escape" aria-label="Back"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M4 12h9a6 6 0 0 1 6 6"/></svg><small>Back</small></button>
+      <button type="button" data-key="gui+enter" aria-label="Home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg><small>Home</small></button>
+      <button type="button" data-key="application" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg><small>Menu</small></button>
+    </div>
+    <details class="tv-extra-controls">
+      <summary>More controls</summary>
+      <div class="tv-extra-grid" role="group" aria-label="More Android TV controls">
+        <button type="button" data-key="space" aria-label="Play or pause">Play / pause</button>
+        <button type="button" data-key="page_down" aria-label="Channel down">Ch −</button>
+        <button type="button" data-key="page_up" aria-label="Channel up">Ch +</button>
+        <button type="button" data-key="gui+tab" aria-label="Recent apps">Recent</button>
+      </div>
+    </details>
+    <details id="tvNumberPad" class="tv-number-pad">
+      <summary>Number pad</summary>
+      <div class="tv-number-grid" role="group" aria-label="Number pad">
+        <button type="button" data-key="1" aria-label="1">1</button><button type="button" data-key="2" aria-label="2">2</button><button type="button" data-key="3" aria-label="3">3</button>
+        <button type="button" data-key="4" aria-label="4">4</button><button type="button" data-key="5" aria-label="5">5</button><button type="button" data-key="6" aria-label="6">6</button>
+        <button type="button" data-key="7" aria-label="7">7</button><button type="button" data-key="8" aria-label="8">8</button><button type="button" data-key="9" aria-label="9">9</button>
+        <button type="button" data-key="escape" aria-label="Back">Back</button><button type="button" data-key="0" aria-label="0">0</button><button type="button" data-key="enter" aria-label="Select">OK</button>
+      </div>
+    </details>
+    <div class="ps-actions ps-bottom-actions">
+      <button type="button" class="ps-button" data-shortcut="control-center" aria-label="PS" title="Tap PS for Control Center"><svg class="ps-logo" aria-hidden="true" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V3h6.5c4 0 6.5 2.1 6.5 5.3s-2.5 5.2-6.5 5.2H8"/><path d="M28 7.3c-1.5-1.2-3.4-1.8-5.3-1.8-2.5 0-4.2 1-4.2 2.6 0 1.2 1 2 3.5 2.6l2 .5c2.8.7 4.2 2 4.2 4.1 0 2.8-2.4 4.7-6 4.7-2.4 0-4.6-.7-6.2-2"/></svg></button>
+    </div>
+    <div class="remote-tools">
+      <div class="remote-shortcuts" id="remoteShortcuts" role="group" aria-label="Shortcuts"></div>
+      <button type="button" id="toggleKeyboard" class="keyboard-action" aria-expanded="false" aria-controls="keyboardDrawer">
+        <span class="keyboard-closed">Open keyboard input</span><span class="keyboard-opened">Close keyboard input</span><span class="keyboard-chevron" aria-hidden="true"></span>
+      </button>
+    </div>
+    <button id="customizeRemote" type="button" aria-expanded="false" aria-controls="remoteSettings">Customize</button>
+    <div id="remoteSettings" class="remote-settings" hidden>
+      <fieldset class="remote-device-options">
+        <legend>Device button</legend>
+        <p>Link a saved check to control its state color, choose a macro or key to run when pressed, or rename the active device.</p>
+        <label>State check<select id="deviceButtonCheck"><option value="">No linked check</option></select></label>
+        <label>Press action<select id="deviceButtonMode"><option value="none">Check only</option><option value="macro">Saved macro</option><option value="key">Remote key</option><option value="conditional">Choose by check</option></select></label>
+        <label id="deviceButtonMacroWrap">Macro<select id="deviceButtonMacro"><option value="">Choose a macro</option></select></label>
+        <label id="deviceButtonKeyWrap">Key<select id="deviceButtonKey"><option value="home">Home</option><option value="control-center">PS / Control Center</option></select></label>
+        <div id="deviceButtonConditional" class="conditional-action-settings" hidden>
+          <label>When reachable<select id="deviceButtonReachable"></select></label>
+          <label>When unavailable<select id="deviceButtonUnavailable"></select></label>
+        </div>
+        <button type="button" id="renameDevice" hidden>Rename active device</button>
+      </fieldset>
+      <fieldset class="remote-macro-options">
+        <legend>Macro buttons</legend>
+        <p>Choose a saved macro and an icon for each button. Add as many as you need.</p>
+        <div id="macroButtonSettings"></div>
+        <div class="macro-button-actions"><button id="addMacroButton" type="button">+ Add</button><button id="clearMacroButtons" type="button" hidden>Remove all</button></div>
+      </fieldset>
+      <h3>Shortcuts</h3>
+      <p>Choose a key or saved macro for each shortcut. Settings are saved on the Press Rehearsal host.</p>
+      <div class="shortcut-settings" id="shortcutSettings"></div>
+      <div class="shortcut-actions">
+        <button id="addShortcut" type="button">+ Add shortcut</button>
+        <button id="resetShortcuts" type="button">Reset shortcuts</button>
+      </div>
+      <div class="remote-display-settings">
+        <h3>Display and status</h3>
+        <label>Controller layout<select id="controllerLayout"><option value="side">Side by side</option><option value="stacked">Stacked vertically</option></select></label>
+        <label>Face buttons<select id="faceLayout"><option value="standard">Standard</option><option value="swapped">Swap Cross and Circle</option></select></label>
+        <label>Controller button scale<input id="controllerScale" type="range" min="80" max="120" step="5" value="100"><small id="controllerScaleValue">100%</small></label>
+        <fieldset class="tv-control-settings" id="tvControlSettings">
+          <legend>TV controls</legend>
+          <label><input type="checkbox" id="showTvNavigation" checked> Navigation row</label>
+          <label><input type="checkbox" id="showTvExtraControls" checked> More controls</label>
+          <label><input type="checkbox" id="showTvNumberPad"> Number pad</label>
+          <p>Turn on only the controls you want on this remote. Extra keys can be added as shortcuts.</p>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+  <div class="card keyboard-drawer" id="keyboardDrawer" role="region" aria-labelledby="keyboardTitle" hidden>
+    <h3 id="keyboardTitle">Keyboard input</h3>
+    <form class="row" id="remoteTextForm">
+      <label for="typed">Text to send<input id="typed" maxlength="64" required placeholder="Enter text"></label>
+      <button class="primary">Send text</button>
+    </form>
+    <div class="keyboard-controls">
+      <div>
+        <p class="keyboard-label" id="modifiersLabel">Modifiers</p>
+        <div class="row" id="mods" role="group" aria-labelledby="modifiersLabel"></div>
+      </div>
+      <label for="group">Key group<select id="group"></select></label>
+      <label for="search">Find key<input id="search" type="search" placeholder="Search keys"></label>
+    </div>
+    <p class="keyboard-hint keyboard-hint-ps5">Toggle the modifiers you need, then choose a key. For Fn combinations, choose the resulting key directly. PS sends Pause.</p>
+    <p class="keyboard-hint keyboard-hint-tv">Toggle modifiers, then choose a key. Key behavior can vary by TV and app.</p>
+    <div class="palette" id="keys" role="group" aria-label="Available keys"></div>
+  </div>
+  <button type="button" id="notifyOpen" class="remote-notify-button" hidden>PS5 notification</button>
+  <details class="card operation-card macro-settings" id="payloadSettings">
+    <summary>Payload Manager</summary>
+    <div class="macro-settings-body">
+      <p>Start a payload on the PS5 Payload Manager.</p>
+      <div class="row"><button id="refreshPayloads" type="button">Load available payloads</button><small id="payloadState">Not loaded</small></div>
+      <div class="row"><select id="payloadSelect" aria-label="Payload"></select><button id="startPayload" type="button">Start selected payload</button></div>
+    </div>
+  </details>
+  <dialog id="notifyDialog" aria-labelledby="notifyDialogTitle">
+    <form method="dialog" id="remoteNotifyForm">
+      <h3 id="notifyDialogTitle">PS5 notification</h3>
+      <p id="notifyHelp">Send a toast through the PS5 Home Assistant integration.</p>
+      <label>Title (optional)<input id="notifyTitle" maxlength="64"></label>
+      <label>Message<input id="notifyMessage" maxlength="256" required></label>
+      <button type="submit" id="notifyPS5" disabled>Send notification</button>
+      <button type="button" id="notifyClose">Cancel</button>
+      <small id="notifyState" role="status">Checking configuration…</small>
+    </form>
+  </dialog>
+</section>

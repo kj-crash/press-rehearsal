@@ -1,0 +1,25 @@
+<section id="api" aria-labelledby="apiTitle" hidden>
+  <div class="view-heading"><h3 id="apiTitle">Automation API</h3><p>Manage automation access and prepare cURL requests.</p></div>
+  <div class="api-layout">
+    <div class="card api-access">
+      <h3>Automation access</h3>
+      <p>Generating a token replaces the current automation token. Web login and Home Assistant credentials are separate.</p>
+      <label>Automation token<input id="apiToken" type="password" readonly autocomplete="off" placeholder="Generate or reveal your token"></label>
+      <div class="row api-token-actions"><button type="button" id="apiGenerate">Generate token</button><button type="button" id="apiReveal">Reveal token</button><button type="button" id="apiHide">Hide token</button></div>
+      <p class="api-access-note">Store the token in your automation’s secret store. Access this HTTP page only on a trusted network.</p>
+    </div>
+    <div class="card api-builder">
+      <h3>Request builder</h3>
+      <div class="api-fields">
+        <label>Action<select id="apiAction"><option value="status">Get status</option><option value="key">Send key or combo</option><option value="text">Send text</option><option value="macro">Run saved macro</option><option value="power">Power on</option><option value="boot">Power on + boot flow</option><option value="halt">Halt all actions</option></select></label>
+        <label id="apiValueLabel" hidden>Key or text<input id="apiValue" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+        <label id="apiMacroLabel" hidden>Saved macro<select id="apiMacro"></select></label>
+      </div>
+      <div class="api-output">
+        <label for="apiCommand"><span aria-hidden="true">&gt;_</span>cURL command</label>
+        <textarea id="apiCommand" rows="6" readonly spellcheck="false" autocapitalize="off"></textarea>
+      </div>
+      <p class="api-builder-note">Set <code>PRKEY_TOKEN</code> in your environment before running the command. For a key combo, use a value like <code>ctrl+shift+tab</code>.</p>
+    </div>
+  </div>
+</section>
